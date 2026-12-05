@@ -1,1 +1,674 @@
-*{box-sizing:border-box}body{margin:0;background:#eef2f7;color:#10213b;font:16px system-ui,sans-serif}header{background:#10213b;color:white;padding:24px clamp(16px,5vw,60px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}header span{color:#ff5366}main{max-width:1250px;margin:auto;padding:24px}section,aside{min-width:0}#login,.editor,aside{background:white;border:1px solid #dce3ed;border-radius:16px;padding:24px;box-shadow:0 8px 28px #10213b0b}#login{max-width:580px;margin:30px auto}label{display:grid;gap:6px;margin:14px 0;font-weight:600}input,select,textarea{width:100%;min-width:0;font:inherit;padding:12px;border:1px solid #c3cddd;border-radius:8px;background:white;color:inherit}button{border:0;border-radius:8px;padding:12px 18px;background:#c91f39;color:white;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}button:disabled{opacity:.5;cursor:wait}.secondary{background:#174c94}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.toolbar h1{margin-right:auto}.layout{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:20px}#list{max-height:75vh;overflow:auto}#list button{display:block;text-align:left;width:100%;margin:5px 0;background:#f0f4fa;color:#10213b}#list button.active{background:#174c94;color:white}#photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:16px 0}#photos article{border:1px solid #dce3ed;border-radius:9px;overflow:hidden}#photos img{width:100%;height:120px;object-fit:cover;display:block}#photos div{display:flex;justify-content:space-around;padding:5px}#photos button{padding:7px 10px}#status{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600} .drop{border:2px dashed #9badc7;padding:16px;border-radius:12px}[hidden]{display:none!important}@media(max-width:700px){main{padding:12px}.layout{grid-template-columns:1fr}#list{max-height:240px}.editor,aside{padding:16px}}
+
+:root {
+    --navy: #10213b;
+    --navy-light: #174c94;
+    --red: #c91f39;
+    --red-hover: #ad1930;
+    --background: #eef2f7;
+    --surface: #ffffff;
+    --border: #dce3ed;
+    --muted: #64748b;
+    --radius: 14px;
+    --shadow: 0 8px 30px rgba(16, 33, 59, .07);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--navy);
+    font: 16px system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* HEADER */
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 22px clamp(16px, 5vw, 60px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 3px solid var(--red);
+    box-shadow: 0 4px 16px rgba(16, 33, 59, .12);
+}
+
+header strong {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+header span {
+    color: #ff5366;
+}
+
+header small {
+    color: #c3cfdf;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+/* MAIN */
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 28px;
+}
+
+section,
+aside {
+    min-width: 0;
+}
+
+h1 {
+    font-size: 25px;
+    letter-spacing: -.6px;
+    line-height: 1.25;
+}
+
+h2 {
+    font-size: 21px;
+    letter-spacing: -.4px;
+    margin: 0 0 22px;
+}
+
+p {
+    line-height: 1.65;
+}
+
+#login,
+.editor,
+aside {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+}
+
+/* LOGIN */
+
+#login {
+    max-width: 480px;
+    margin: 45px auto 20px;
+    padding: 32px;
+    border-top: 4px solid var(--red);
+}
+
+#login h1 {
+    margin: 0 0 12px;
+}
+
+#login > p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 24px;
+}
+
+#connect {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#connect > button {
+    width: 100%;
+    margin-top: 12px;
+    min-height: 48px;
+    font-size: 15px;
+}
+
+/* FORMULARI */
+
+label {
+    display: grid;
+    gap: 7px;
+    margin: 12px 0;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: var(--navy);
+    outline: none;
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: #9cacc1;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    background: white;
+    border-color: var(--navy-light);
+    box-shadow: 0 0 0 3px rgba(23, 76, 148, .1);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+input[type="password"] {
+    letter-spacing: 2px;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.65;
+}
+
+/* ZAPAMTI PRIJAVU */
+
+label:has(#remember),
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px;
+    margin: 12px 0 4px;
+    border: 1px solid var(--border);
+    background: #f1f5f9;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+input[type="checkbox"],
+#remember {
+    appearance: auto;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--navy-light);
+    cursor: pointer;
+}
+
+label:has(#remember):hover {
+    background: #e8eef6;
+}
+
+#connect small {
+    display: block;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+/* DUGMAD */
+
+button {
+    border: 0;
+    border-radius: 9px;
+    padding: 12px 18px;
+    min-height: 42px;
+    background: var(--red);
+    color: white;
+    font: 600 14px system-ui, sans-serif;
+    cursor: pointer;
+    transition:
+        background .2s ease,
+        box-shadow .2s ease,
+        transform .15s ease;
+}
+
+button:hover:not(:disabled) {
+    background: var(--red-hover);
+    box-shadow: 0 4px 12px rgba(201, 31, 57, .15);
+}
+
+button:active:not(:disabled) {
+    transform: scale(.98);
+}
+
+button:focus-visible {
+    outline: 3px solid #94b5df;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.secondary {
+    background: var(--navy-light);
+}
+
+.secondary:hover:not(:disabled) {
+    background: #123d77;
+}
+
+#logout {
+    background: white;
+    border: 1px solid #cbd5e1;
+    color: var(--navy);
+}
+
+#logout:hover:not(:disabled) {
+    background: #e2e8f0;
+    box-shadow: none;
+}
+
+#publish {
+    background: var(--navy-light);
+    flex: 1;
+}
+
+#publish:hover:not(:disabled) {
+    background: #123d77;
+}
+
+#remove {
+    color: var(--red);
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+}
+
+#remove:hover:not(:disabled) {
+    background: #ffe4e6;
+    box-shadow: none;
+}
+
+/* STATUS POVEZIVANJA */
+
+#status {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+    padding: 13px 16px;
+    margin: 0 auto 22px;
+    background: #e7eef8;
+    border: 1px solid #d1ddee;
+    border-left: 3px solid var(--navy-light);
+    border-radius: 9px;
+    color: var(--navy-light);
+}
+
+#status:empty {
+    display: none;
+}
+
+#login:not([hidden]) ~ #status {
+    max-width: 480px;
+}
+
+/* DASHBOARD */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.toolbar h1 {
+    margin: 0 auto 0 0;
+}
+
+#dashboard > .toolbar {
+    margin-bottom: 24px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr);
+    gap: 22px;
+    align-items: start;
+}
+
+aside {
+    padding: 18px;
+}
+
+#search {
+    background: #f1f5f9;
+    margin-bottom: 5px;
+}
+
+#count {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin: 12px 2px;
+}
+
+/* LISTA RADOVA */
+
+#list {
+    max-height: 70vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+#list button {
+    display: block;
+    text-align: left;
+    width: 100%;
+    margin: 6px 0;
+    padding: 14px;
+    background: #f1f5f9;
+    color: var(--navy);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    border: 1px solid transparent;
+}
+
+#list button:hover:not(:disabled) {
+    background: #e2e8f0;
+    box-shadow: none;
+}
+
+#list button.active {
+    background: var(--navy-light);
+    color: white;
+}
+
+/* EDITOR */
+
+.editor {
+    padding: 26px;
+}
+
+.editor form > p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.editor form > .toolbar {
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+/* OTPREMANJE FOTOGRAFIJA */
+
+.drop {
+    border: 2px dashed #b6c5d9;
+    padding: 20px;
+    border-radius: 12px;
+    background: #f8fafc;
+    text-align: center;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.drop:hover {
+    border-color: var(--navy-light);
+    background: #eef4fc;
+}
+
+input[type="file"] {
+    background: transparent;
+    border: 0;
+    padding: 10px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--navy-light);
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 14px;
+    margin-right: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* FOTOGRAFIJE */
+
+#photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+}
+
+#photos article {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 3px 10px rgba(16, 33, 59, .05);
+}
+
+#photos article:first-child {
+    border: 2px solid var(--navy-light);
+}
+
+#photos article:first-child::before {
+    content: "NASLOVNA";
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 5px 8px;
+    background: var(--navy);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+#photos img {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    display: block;
+}
+
+#photos div {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 5px;
+    padding: 7px;
+    background: #f8fafc;
+}
+
+#photos button {
+    flex: 1;
+    padding: 7px 10px;
+    min-height: 32px;
+    background: #e2e8f0;
+    color: var(--navy);
+    font-size: 15px;
+}
+
+#photos button:hover:not(:disabled) {
+    background: #cbd5e1;
+    box-shadow: none;
+}
+
+#photos button:last-child {
+    background: #ffe4e6;
+    color: var(--red);
+}
+
+/* SKRIVENI ELEMENTI */
+
+[hidden] {
+    display: none !important;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    main {
+        padding: 20px;
+    }
+
+    .layout {
+        grid-template-columns: minmax(190px, 1fr) minmax(0, 2fr);
+        gap: 15px;
+    }
+
+    .editor {
+        padding: 20px;
+    }
+}
+
+/* MOBILNI UREĐAJI */
+
+@media (max-width: 700px) {
+    header {
+        padding: 18px 16px;
+        gap: 7px;
+    }
+
+    header strong {
+        font-size: 14px;
+    }
+
+    header small {
+        font-size: 10px;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    #login {
+        margin: 24px auto 16px;
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    #dashboard > .toolbar h1 {
+        flex-basis: 100%;
+        margin-bottom: 8px;
+    }
+
+    #dashboard > .toolbar button {
+        flex: 1;
+    }
+
+    #list {
+        max-height: 220px;
+    }
+
+    .editor,
+    aside {
+        padding: 18px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+    #photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #photos img {
+        height: 120px;
+    }
+
+    #publish,
+    #remove {
+        flex-basis: 100%;
+        min-height: 46px;
+    }
+
+    #status {
+        font-size: 12px;
+    }
+}
+
+/* MANJI TELEFONI */
+
+@media (max-width: 360px) {
+    main {
+        padding: 10px;
+    }
+
+    #login {
+        padding: 20px;
+    }
+
+    .editor,
+    aside {
+        padding: 14px;
+    }
+
+    #photos img {
+        height: 100px;
+    }
+}
+
+/* PRISTUPAČNOST */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

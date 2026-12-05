@@ -9,8 +9,8 @@
     <main>
       <section id="login">
         <h1>Povezivanje sa GitHubom</h1>
-        <p>Podaci se čuvaju samo tokom ove sesije. Koristi fine-grained token sa Contents: Read and write, ograničen na repozitorijum sajta.</p>
-        <form id="connect"><label>Vlasnik repozitorijuma<input id="owner" required value="WolfSrb21"></label><label>Repozitorijum<input id="repo" required value="mobilni-automehanicar-bg"></label><label>Grana<input id="branch" required value="main"></label><label>GitHub token<input id="token" type="password" autocomplete="off" required></label><button>Poveži se</button></form>
+        <p>Prijavu možeš zapamtiti u ovom pregledaču. Token se čuva lokalno, bez šifrovanja.</p>
+        <form id="connect"><label>Vlasnik repozitorijuma<input id="owner" required value="WolfSrb21"></label><label>Repozitorijum<input id="repo" required value="mobilni-automehanicar-bg"></label><label>Grana<input id="branch" required value="main"></label><label>GitHub token<input id="token" type="password" autocomplete="off" required></label><label><input id="remember" type="checkbox" checked style="width:auto;display:inline-block"> Zapamti prijavu na ovom uređaju</label><button>Poveži se</button></form>
       </section>
       <p id="status" role="status"></p>
       <section id="dashboard" hidden>
